@@ -401,7 +401,7 @@ class MainScreen(BoxLayout):
 class BrawlStarsTrackerApp(App):
 
     def build(self):
-        self.title = "Brawl Stars Tracker"
+        self.title = "Brawl Stats Tracker"
         return MainScreen()
 
 
