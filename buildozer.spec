@@ -8,6 +8,7 @@ package.domain = com.leandro
 source.dir = .
 source.include_exts = py,png,jpg,jpeg,kv,atlas
 source.exclude_dirs = .venv,.git,tests,backend
+source.exclude_patterns = services/brawl_api.py
 
 version = 1.0
 
