@@ -19,7 +19,7 @@ fullscreen = 0
 
 android.permissions = android.permission.INTERNET
 android.ndk = 28c
-p4a.branch = master
+p4a.branch = develop
 android.api = 36
 android.minapi = 24
 android.ndk_api = 24
