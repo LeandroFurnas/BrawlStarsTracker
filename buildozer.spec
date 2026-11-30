@@ -11,7 +11,7 @@ source.exclude_dirs = .venv,.git,tests,backend
 
 version = 1.0
 
-requirements = python3,kivy==2.3.2,requests
+requirements = python3,kivy==2.3.2
 
 orientation = portrait
 fullscreen = 0

@@ -1,37 +1,27 @@
-
-import requests
+import json
+from urllib.request import urlopen
 
 BACKEND_URL = "https://brawlstarstracker.onrender.com"
 
 
+def make_request(url):
+    with urlopen(url, timeout=15) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
 def get_player(player_tag):
-    url = f"{BACKEND_URL}/player/{player_tag.strip().lstrip('#')}"
-
-    response = requests.get(url, timeout=15)
-    response.raise_for_status()
-
-    return response.json()
+    tag = player_tag.strip().lstrip("#")
+    url = f"{BACKEND_URL}/player/{tag}"
+    return make_request(url)
 
 
 def get_battlelog(player_tag):
-    url = (
-        f"{BACKEND_URL}/player/"
-        f"{player_tag.strip().lstrip('#')}/battlelog"
-    )
-
-    response = requests.get(url, timeout=15)
-    response.raise_for_status()
-
-    return response.json()
+    tag = player_tag.strip().lstrip("#")
+    url = f"{BACKEND_URL}/player/{tag}/battlelog"
+    return make_request(url)
 
 
 def get_brawlers(player_tag):
-    url = (
-        f"{BACKEND_URL}/player/"
-        f"{player_tag.strip().lstrip('#')}/brawlers"
-    )
-
-    response = requests.get(url, timeout=15)
-    response.raise_for_status()
-
-    return response.json()
+    tag = player_tag.strip().lstrip("#")
+    url = f"{BACKEND_URL}/player/{tag}/brawlers"
+    return make_request(url)
