@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, HTTPException
 from backend.api import get_player, get_battlelog
 import requests
@@ -27,13 +26,20 @@ def player(player_tag: str):
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 
-    except requests.exceptions.HTTPError:
+    except requests.exceptions.HTTPError as error:
+        print("ERRO HTTP PLAYER:", repr(error), flush=True)
+
+        if error.response is not None:
+            print("STATUS:", error.response.status_code, flush=True)
+            print("RESPOSTA:", repr(error.response.text), flush=True)
+
         raise HTTPException(
             status_code=502,
             detail="Erro na comunicação com a Supercell API."
         )
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as error:
+        print("ERRO REQUEST PLAYER:", repr(error), flush=True)
         raise HTTPException(
             status_code=503,
             detail="Não foi possível contactar a Supercell API."
@@ -42,7 +48,7 @@ def player(player_tag: str):
     except RuntimeError as error:
         raise HTTPException(status_code=500, detail=str(error))
 
-    
+
 @app.get("/player/{player_tag}/battlelog")
 def battlelog(player_tag: str):
     try:
@@ -54,13 +60,20 @@ def battlelog(player_tag: str):
     except RuntimeError as error:
         raise HTTPException(status_code=500, detail=str(error))
 
-    except requests.exceptions.HTTPError:
+    except requests.exceptions.HTTPError as error:
+        print("ERRO HTTP BATTLELOG:", repr(error), flush=True)
+
+        if error.response is not None:
+            print("STATUS:", error.response.status_code, flush=True)
+            print("RESPOSTA:", repr(error.response.text), flush=True)
+
         raise HTTPException(
             status_code=502,
             detail="Erro na comunicação com a Supercell API."
         )
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as error:
+        print("ERRO REQUEST BATTLELOG:", repr(error), flush=True)
         raise HTTPException(
             status_code=503,
             detail="Não foi possível contactar a Supercell API."
@@ -82,13 +95,20 @@ def player_brawlers(player_tag: str):
     except RuntimeError as error:
         raise HTTPException(status_code=500, detail=str(error))
 
-    except requests.exceptions.HTTPError:
+    except requests.exceptions.HTTPError as error:
+        print("ERRO HTTP BRAWLERS:", repr(error), flush=True)
+
+        if error.response is not None:
+            print("STATUS:", error.response.status_code, flush=True)
+            print("RESPOSTA:", repr(error.response.text), flush=True)
+
         raise HTTPException(
             status_code=502,
             detail="Erro na comunicação com a Supercell API."
         )
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as error:
+        print("ERRO REQUEST BRAWLERS:", repr(error), flush=True)
         raise HTTPException(
             status_code=503,
             detail="Não foi possível contactar a Supercell API."
