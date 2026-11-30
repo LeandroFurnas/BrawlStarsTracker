@@ -27,6 +27,12 @@ jobs:
             libncursesw5-dev cmake libffi-dev \
             libssl-dev automake
 
+      - name: Configure Java 17
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          "$JAVA_HOME_17_X64/bin/java" -version
+
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip setuptools
@@ -42,3 +48,4 @@ jobs:
         with:
           name: BrawlStatsTracker-APK
           path: bin/*.apk
+          if-no-files-found: error
