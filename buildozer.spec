@@ -12,7 +12,7 @@ source.exclude_patterns = services/brawl_api.py
 
 version = 1.0
 
-requirements = python3,kivy==2.3.2
+requirements = python3==3.12.10,kivy==2.3.2
 
 orientation = portrait
 fullscreen = 0
