@@ -1,11 +1,22 @@
+
 import json
+import ssl
+import certifi
 from urllib.request import urlopen
 
 BACKEND_URL = "https://brawlstarstracker.onrender.com"
 
+SSL_CONTEXT = ssl.create_default_context(
+    cafile=certifi.where()
+)
+
 
 def make_request(url):
-    with urlopen(url, timeout=15) as response:
+    with urlopen(
+        url,
+        timeout=15,
+        context=SSL_CONTEXT
+    ) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
