@@ -25,7 +25,7 @@ from models.battle import Battle
 
 
 # Configuração da janela
-Window.size = (900, 750)
+# Nao definir Window.size: o Android deve usar o tamanho real do ecrã.
 Window.clearcolor = (0.035, 0.075, 0.16, 1)
 
 
@@ -75,11 +75,28 @@ class MainScreen(BoxLayout):
         super().__init__(**kwargs)
 
         self.orientation = "vertical"
-        self.padding = dp(25)
-        self.spacing = dp(15)
+
+        # Scroll geral para adaptar o conteúdo a ecrãs de telemóvel.
+        page_scroll = ScrollView(
+            do_scroll_x=False,
+            do_scroll_y=True,
+            bar_width=dp(4),
+            scroll_type=["bars", "content"]
+        )
+
+        content = BoxLayout(
+            orientation="vertical",
+            size_hint_y=None,
+            spacing=dp(12),
+            padding=[dp(16), dp(18), dp(16), dp(20)]
+        )
+        content.bind(minimum_height=content.setter("height"))
+
+        page_scroll.add_widget(content)
+        self.add_widget(page_scroll)
 
         # Cabeçalho
-        self.add_widget(Label(
+        content.add_widget(Label(
             text="[color=FFD43B]BRAWL STARS[/color] [color=FFFFFF]TRACKER[/color]",
             markup=True,
             font_size=sp(30),
@@ -88,7 +105,7 @@ class MainScreen(BoxLayout):
             height=dp(55)
         ))
 
-        self.add_widget(Label(
+        content.add_widget(Label(
             text="Consulta as estatísticas do teu jogador",
             font_size=sp(16),
             color=(0.7, 0.78, 0.9, 1),
@@ -143,7 +160,7 @@ class MainScreen(BoxLayout):
         )
 
         search_card.add_widget(self.search_button)
-        self.add_widget(search_card)
+        content.add_widget(search_card)
 
         # Cartão do perfil
         player_card = Card(
@@ -170,13 +187,15 @@ class MainScreen(BoxLayout):
         )
 
         player_card.add_widget(self.player_result)
-        self.add_widget(player_card)
+        content.add_widget(player_card)
 
         # Cartão do histórico
         battle_card = Card(
             orientation="vertical",
-            padding=dp(20),
-            spacing=dp(8)
+            padding=dp(16),
+            spacing=dp(8),
+            size_hint_y=None,
+            height=dp(330)
         )
 
         battle_card.add_widget(Label(
@@ -220,7 +239,7 @@ class MainScreen(BoxLayout):
         battle_scroll.add_widget(self.battle_result)
         battle_card.add_widget(battle_scroll)
 
-        self.add_widget(battle_card)
+        content.add_widget(battle_card)
 
     # Iniciar pesquisa
     def search_player(self, instance):
