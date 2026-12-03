@@ -10,7 +10,10 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas
 source.exclude_dirs = .venv,.git,tests,backend
 source.exclude_patterns = services/brawl_api.py
 
-version = 1.0
+version = 1.2.0
+android.numeric_version = 2
+
+icon.filename = assets/icon.png
 
 requirements = python3,kivy==2.3.2,certifi
 

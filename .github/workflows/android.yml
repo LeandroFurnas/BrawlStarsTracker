@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -43,9 +42,13 @@ jobs:
         run: |
           buildozer android debug
 
+      - name: Rename APK
+        run: |
+          mv bin/*.apk bin/Brawl-Stats-Tracker-v1.2.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BrawlStatsTracker-APK
-          path: bin/*.apk
+          name: Brawl-Stats-Tracker-v1.2
+          path: bin/Brawl-Stats-Tracker-v1.2.apk
           if-no-files-found: error
